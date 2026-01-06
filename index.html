@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Frisbee Pass - Ultimate Frisbee Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #1a1a2e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Arial", sans-serif;
+      }
+
+      #game-container {
+        position: relative;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      canvas {
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      // Development only - build script replaces this entire block
+      if (import.meta.env.DEV) {
+        // Load CSS for dev dashboard
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href =
+          "/node_modules/@insidethesim/remix-dev/dist/styles/remix-dev.css";
+        document.head.appendChild(link);
+
+        import("@insidethesim/remix-dev/dev-init");
+
+        // Only load the game in iframe, not in top window (dashboard handles iframes)
+        if (window !== window.top) {
+          import("/src/main.ts");
+        }
+      }
+    </script>
+  </body>
+</html>
